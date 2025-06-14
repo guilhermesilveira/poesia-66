@@ -22,19 +22,19 @@ def load_names(pattern: str = "*.txt", size: int = 6) -> list[str]:
     return sorted(names)
 
 
-# ───── 1. Lista de nomes (todos ASCII, 6 letras, sem duplicatas) ─────
-SIZE = 6
-NAMES = load_names(size=SIZE)
-
-# Sanidade: todos t\u00eam ``SIZE`` caracteres
-assert all(len(n) == SIZE for n in NAMES), "Algum nome n\u00e3o tem 6 letras!"
-
-# exibe o total de nomes apos a filtragem/limpeza
-N = len(NAMES)
-print(f"Total de nomes limpos encontrados: {N}")
-
 
 def run():
+
+    # ───── 1. Lista de nomes (todos ASCII, 6 letras, sem duplicatas) ─────
+    SIZE = 6
+    NAMES = load_names(size=SIZE)
+
+    # Sanidade: todos t\u00eam ``SIZE`` caracteres
+    assert all(len(n) == SIZE for n in NAMES), "Algum nome n\u00e3o tem 6 letras!"
+
+    # exibe o total de nomes apos a filtragem/limpeza
+    N = len(NAMES)
+    print(f"Total de nomes limpos encontrados: {N}")
     L = 6            # lado do quadrado
 
     # Matriz com códigos de letras (A-Z → 0-25)
@@ -90,4 +90,3 @@ while True:
     # asks for enter to continue
     input("Pressione Enter para continuar...")
     print("-" * 100)
-    
