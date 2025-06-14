@@ -2,12 +2,23 @@
 #  6×6 Word-Square de Nomes Brasileiros (Programação Inteira)
 #  Requer: pip install ortools
 # ──────────────────────────────────────────────────────────────
+from pathlib import Path
 from ortools.sat.python import cp_model
 
-def load_names(filename: str = "nomes1.txt") -> list[str]:
-    """Carrega os nomes do arquivo e remove duplicados preservando a ordem."""
-    with open(filename, encoding="utf-8") as f:
-        names = [line.strip() for line in f if line.strip()]
+def load_names(pattern: str = "*.txt") -> list[str]:
+    """Carrega nomes de todos os arquivos .txt e remove duplicados.
+
+    Arquivos como ``requirements.txt`` s\u00e3o ignorados para evitar
+    conte\u00fado que n\u00e3o seja uma lista de nomes.
+    """
+    paths = [p for p in Path().glob(pattern) if p.name != "requirements.txt"]
+    names = []
+    for path in paths:
+        with path.open(encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    names.append(line)
 
     seen = set()
     unique = []
