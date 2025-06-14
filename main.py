@@ -20,7 +20,7 @@ ALISSA ALVARO AMALIA ANGELO CARINA DONATO ENRICO FLAVIO GASPAR GILVAN
 HECTOR HELLEN LILIAN MELINA MICAEL MIKAEL MIRIAM MOISES MONICA NATHAN
 OLIVER PALOMA PIETRA PIETRO RAISSA ROMERO SABINA SELENA SERENA SILVIA
 TOBIAS URSULA XAVIER XIMENA YASMIN
-""".strip()
+""".strip().split()
 
 ADDED_50 = """
 WESLEY VALDIR WALTER SIDNEY RENATA RONALD CLEUSA HERMES PEROLA TAINAN
@@ -28,21 +28,21 @@ ROGERI ALCINO ALFRED ADALTO GUSTAV MARLON CRISTI SERGIA SANDRO MARIZA
 REGINA MANOEL LENIRA SILVIO TARSIS ADELIA ARLENE CELINO LEONID ISAIAS
 BRASIL JOSIAS JONATA JARDEL MARINE LEONAR NOEMIA NELSON NILTON ORLAND
 OTILIA PAULOS RAQUEL SABINE SALOME TEREZA URBANO VAGNER VIRGIL WILMAR
-""".strip()
+""".strip().split()
 
-NAMES = list(dict.fromkeys((BASE_NAMES + " " + ADDED_50).split()))  # unique, preserve order
+NAMES = list(dict.fromkeys(BASE_NAMES + ADDED_50))  # garante ordem e remove duplicatas
 SIZE = 6
 assert all(len(n) == SIZE for n in NAMES)
 
 
 # Sanidade: todos têm 6 caracteres?
-assert all(len(n) == 6 for n in names), "Algum nome não tem 6 letras!"
+assert all(len(n) == 6 for n in NAMES), "Algum nome não tem 6 letras!"
 
-N = len(names)   # 135
+N = len(NAMES)   # 135
 L = 6            # lado do quadrado
 
 # Matriz com códigos de letras (A-Z → 0-25)
-letters = [[ord(n[p]) - 65 for p in range(L)] for n in names]
+letters = [[ord(n[p]) - 65 for p in range(L)] for n in NAMES]
 
 # ───── 2. Modelo CP-SAT ─────
 m = cp_model.CpModel()
@@ -74,12 +74,12 @@ status = solver.Solve(m)
 if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
     print("\n╔═════════════╗")
     for i in range(L):
-        word = names[solver.Value(rows[i])]
+        word = NAMES[solver.Value(rows[i])]
         print("║", word, "║")
     print("╚═════════════╝\n")
 
     print("Colunas (na mesma ordem):")
     for j in range(L):
-        print(names[solver.Value(cols[j])])
+        print(NAMES[solver.Value(cols[j])])
 else:
     print("Nenhuma solução encontrada dentro do tempo-limite :(")
