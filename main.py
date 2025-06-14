@@ -57,6 +57,7 @@ m.Minimize(0)
 
 # ───── 3. Resolver ─────
 solver = cp_model.CpSolver()
+solver.parameters.max_time_in_seconds = 5 * 60  # limite de tempo de 5 minutos
 status = solver.Solve(m)
 
 # ───── 4. Exibir resultado ─────
