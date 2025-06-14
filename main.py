@@ -68,7 +68,6 @@ m.Minimize(0)
 
 # ───── 3. Resolver ─────
 solver = cp_model.CpSolver()
-solver.parameters.max_time_in_seconds = 180   # tente 1 min; ajuste se precisar
 status = solver.Solve(m)
 
 # ───── 4. Exibir resultado ─────
