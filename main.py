@@ -87,4 +87,4 @@ def run():
 
 while True:
     run()
-    print("-" * 100)
+    print("-" * 20)
