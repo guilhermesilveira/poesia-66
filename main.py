@@ -87,6 +87,4 @@ def run():
 
 while True:
     run()
-    # asks for enter to continue
-    input("Pressione Enter para continuar...")
     print("-" * 100)
