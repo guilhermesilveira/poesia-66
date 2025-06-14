@@ -3,6 +3,7 @@
 #  Requer: pip install ortools
 # ──────────────────────────────────────────────────────────────
 from pathlib import Path
+import random
 from ortools.sat.python import cp_model
 
 def load_names(pattern: str = "*.txt") -> list[str]:
@@ -68,7 +69,10 @@ m.Minimize(0)
 
 # ───── 3. Resolver ─────
 solver = cp_model.CpSolver()
-solver.parameters.max_time_in_seconds = 5 * 60  # limite de tempo de 5 minutos
+# inicia o solver com um seed aleat\u00f3rio para variar o ponto de partida a
+# cada execu\u00e7\u00e3o
+solver.parameters.random_seed = random.randint(0, 2**31 - 1)
+solver.parameters.max_time_in_seconds = 10 * 60  # limite de tempo de 10 minutos
 status = solver.Solve(m)
 
 # ───── 4. Exibir resultado ─────
