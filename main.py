@@ -35,11 +35,13 @@ NAMES = load_names()
 SIZE = 6
 assert all(len(n) == SIZE for n in NAMES)
 
+# exibe o total de nomes apos a filtragem/limpeza
+N = len(NAMES)
+print(f"Total de nomes limpos encontrados: {N}")
 
 # Sanidade: todos têm 6 caracteres?
 assert all(len(n) == 6 for n in NAMES), "Algum nome não tem 6 letras!"
 
-N = len(NAMES)   # 185
 L = 6            # lado do quadrado
 
 # Matriz com códigos de letras (A-Z → 0-25)
