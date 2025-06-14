@@ -20,7 +20,20 @@ ALISSA ALVARO AMALIA ANGELO CARINA DONATO ENRICO FLAVIO GASPAR GILVAN
 HECTOR HELLEN LILIAN MELINA MICAEL MIKAEL MIRIAM MOISES MONICA NATHAN
 OLIVER PALOMA PIETRA PIETRO RAISSA ROMERO SABINA SELENA SERENA SILVIA
 TOBIAS URSULA XAVIER XIMENA YASMIN
-""".strip().split()
+""".strip()
+
+ADDED_50 = """
+WESLEY VALDIR WALTER SIDNEY RENATA RONALD CLEUSA HERMES PEROLA TAINAN
+ROGERI ALCINO ALFRED ADALTO GUSTAV MARLON CRISTI SERGIA SANDRO MARIZA
+REGINA MANOEL LENIRA SILVIO TARSIS ADELIA ARLENE CELINO LEONID ISAIAS
+BRASIL JOSIAS JONATA JARDEL MARINE LEONAR NOEMIA NELSON NILTON ORLAND
+OTILIA PAULOS RAQUEL SABINE SALOME TEREZA URBANO VAGNER VIRGIL WILMAR
+""".strip()
+
+NAMES = list(dict.fromkeys((BASE_NAMES + " " + ADDED_50).split()))  # unique, preserve order
+SIZE = 6
+assert all(len(n) == SIZE for n in NAMES)
+
 
 # Sanidade: todos têm 6 caracteres?
 assert all(len(n) == 6 for n in names), "Algum nome não tem 6 letras!"
@@ -55,7 +68,7 @@ m.Minimize(0)
 
 # ───── 3. Resolver ─────
 solver = cp_model.CpSolver()
-solver.parameters.max_time_in_seconds = 60   # tente 1 min; ajuste se precisar
+solver.parameters.max_time_in_seconds = 180   # tente 1 min; ajuste se precisar
 status = solver.Solve(m)
 
 # ───── 4. Exibir resultado ─────
