@@ -33,51 +33,61 @@ assert all(len(n) == SIZE for n in NAMES), "Algum nome n\u00e3o tem 6 letras!"
 N = len(NAMES)
 print(f"Total de nomes limpos encontrados: {N}")
 
-L = 6            # lado do quadrado
 
-# Matriz com códigos de letras (A-Z → 0-25)
-letters = [[ord(n[p]) - 65 for p in range(L)] for n in NAMES]
+def run():
+    L = 6            # lado do quadrado
 
-# ───── 2. Modelo CP-SAT ─────
-m = cp_model.CpModel()
+    # Matriz com códigos de letras (A-Z → 0-25)
+    letters = [[ord(n[p]) - 65 for p in range(L)] for n in NAMES]
 
-rows = [m.NewIntVar(0, N - 1, f"R{i}") for i in range(L)]
-cols = [m.NewIntVar(0, N - 1, f"C{j}") for j in range(L)]
+    # ───── 2. Modelo CP-SAT ─────
+    m = cp_model.CpModel()
 
-# (opcional) forçar 12 nomes distintos – remove se quiser repetir
-m.AddAllDifferent(rows + cols)
+    rows = [m.NewIntVar(0, N - 1, f"R{i}") for i in range(L)]
+    cols = [m.NewIntVar(0, N - 1, f"C{j}") for j in range(L)]
 
-# Variáveis de célula (i, j)
-cell = [[m.NewIntVar(0, 25, f"L_{i}_{j}") for j in range(L)] for i in range(L)]
+    # (opcional) forçar 12 nomes distintos – remove se quiser repetir
+    m.AddAllDifferent(rows + cols)
 
-for i in range(L):
-    for j in range(L):
-        # linha i, posição j
-        m.AddElement(rows[i], [letters[n][j] for n in range(N)], cell[i][j])
-        # coluna j, posição i
-        m.AddElement(cols[j], [letters[n][i] for n in range(N)], cell[i][j])
+    # Variáveis de célula (i, j)
+    cell = [[m.NewIntVar(0, 25, f"L_{i}_{j}") for j in range(L)] for i in range(L)]
 
-# sem objetivo numérico – só precisamos de uma solução factível
-m.Minimize(0)
-
-# ───── 3. Resolver ─────
-solver = cp_model.CpSolver()
-# inicia o solver com um seed aleat\u00f3rio para variar o ponto de partida a
-# cada execu\u00e7\u00e3o
-solver.parameters.random_seed = random.randint(0, 2**31 - 1)
-solver.parameters.max_time_in_seconds = 10 * 60  # limite de tempo de 10 minutos
-status = solver.Solve(m)
-
-# ───── 4. Exibir resultado ─────
-if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-    print("\n╔═════════════╗")
     for i in range(L):
-        word = NAMES[solver.Value(rows[i])]
-        print("║", word, "║")
-    print("╚═════════════╝\n")
+        for j in range(L):
+            # linha i, posição j
+            m.AddElement(rows[i], [letters[n][j] for n in range(N)], cell[i][j])
+            # coluna j, posição i
+            m.AddElement(cols[j], [letters[n][i] for n in range(N)], cell[i][j])
 
-    print("Colunas (na mesma ordem):")
-    for j in range(L):
-        print(NAMES[solver.Value(cols[j])])
-else:
-    print("Nenhuma solução encontrada dentro do tempo-limite :(")
+    # sem objetivo numérico – só precisamos de uma solução factível
+    m.Minimize(0)
+
+    # ───── 3. Resolver ─────
+    solver = cp_model.CpSolver()
+    # inicia o solver com um seed aleat\u00f3rio para variar o ponto de partida a
+    # cada execu\u00e7\u00e3o
+    solver.parameters.random_seed = random.randint(0, 2**31 - 1)
+    solver.parameters.max_time_in_seconds = 10 * 60  # limite de tempo de 10 minutos
+    status = solver.Solve(m)
+
+    # ───── 4. Exibir resultado ─────
+    if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        print("\n╔═════════════╗")
+        for i in range(L):
+            word = NAMES[solver.Value(rows[i])]
+            print("║", word, "║")
+        print("╚═════════════╝\n")
+
+        print("Colunas (na mesma ordem):")
+        for j in range(L):
+            print(NAMES[solver.Value(cols[j])])
+    else:
+        print("Nenhuma solução encontrada dentro do tempo-limite :(")
+
+
+while True:
+    run()
+    # asks for enter to continue
+    input("Pressione Enter para continuar...")
+    print("-" * 100)
+    
