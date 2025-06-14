@@ -6,41 +6,32 @@ from pathlib import Path
 import random
 from ortools.sat.python import cp_model
 
-def load_names(pattern: str = "*.txt") -> list[str]:
-    """Carrega nomes de todos os arquivos .txt e remove duplicados.
+def load_names(pattern: str = "*.txt", size: int = 6) -> list[str]:
+    """Carrega nomes de arquivos ``.txt`` ignorando ``requirements.txt``.
 
-    Arquivos como ``requirements.txt`` s\u00e3o ignorados para evitar
-    conte\u00fado que n\u00e3o seja uma lista de nomes.
+    Apenas nomes com ``size`` letras s\u00e3o retornados e duplicatas s\u00e3o
+    removidas.
     """
     paths = [p for p in Path().glob(pattern) if p.name != "requirements.txt"]
-    names = []
-    for path in paths:
-        with path.open(encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if line:
-                    names.append(line)
-
-    seen = set()
-    unique = []
-    for n in names:
-        if n not in seen:
-            seen.add(n)
-            unique.append(n)
-    return unique
+    names = {
+        line.strip()
+        for path in paths
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if len(line.strip()) == size
+    }
+    return sorted(names)
 
 
 # ───── 1. Lista de nomes (todos ASCII, 6 letras, sem duplicatas) ─────
-NAMES = load_names()
 SIZE = 6
-assert all(len(n) == SIZE for n in NAMES)
+NAMES = load_names(size=SIZE)
+
+# Sanidade: todos t\u00eam ``SIZE`` caracteres
+assert all(len(n) == SIZE for n in NAMES), "Algum nome n\u00e3o tem 6 letras!"
 
 # exibe o total de nomes apos a filtragem/limpeza
 N = len(NAMES)
 print(f"Total de nomes limpos encontrados: {N}")
-
-# Sanidade: todos têm 6 caracteres?
-assert all(len(n) == 6 for n in NAMES), "Algum nome não tem 6 letras!"
 
 L = 6            # lado do quadrado
 
