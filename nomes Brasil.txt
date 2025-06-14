@@ -1,0 +1,2 @@
+# Names from brasil.io would appear here when download_nomes.py runs
+# in an environment with internet access.
