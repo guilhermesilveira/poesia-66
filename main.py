@@ -85,6 +85,6 @@ def run():
         print("Nenhuma solução encontrada dentro do tempo-limite :(")
 
 
-while True:
-    run()
-    print("-" * 20)
+# while True:
+run()
+    # print("-" * 20)
