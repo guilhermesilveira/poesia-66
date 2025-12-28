@@ -67,7 +67,7 @@ def run():
     # inicia o solver com um seed aleat\u00f3rio para variar o ponto de partida a
     # cada execu\u00e7\u00e3o
     solver.parameters.random_seed = random.randint(0, 2**31 - 1)
-    solver.parameters.max_time_in_seconds = 10 * 60  # limite de tempo de 10 minutos
+    solver.parameters.max_time_in_seconds = 20 * 60  # limite de tempo de 10 minutos
     status = solver.Solve(m)
 
     # ───── 4. Exibir resultado ─────
